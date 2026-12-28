@@ -3,24 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>banter</title>
-<meta name="description" content="Talk with voice models that listen while they speak, on your own Mac. In development.">
+<title>banter: the future talks back</title>
+<meta name="description" content="Voice AI that listens while it talks, right on your Mac. In development.">
 <link rel="canonical" href="https://banter.thalamuslabs.ai/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
-:root { color-scheme: light dark; --bg: #fff; --text: #16181d; --soft: #5c6370; }
-@media (prefers-color-scheme: dark) { :root { --bg: #111318; --text: #f1f2f4; --soft: #a0a6b2; } }
-body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; background: var(--bg); color: var(--text); font: 1.125rem/1.6 system-ui, sans-serif; }
-main { max-width: 32rem; padding: 2rem; text-align: center; }
-h1 { margin: 0 0 1rem; font-size: 3.5rem; line-height: 1.1; letter-spacing: -0.03em; }
+:root { color-scheme: light; --bg: #fff; --ink: #000; --soft: #5c5c5c; }
+body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; background: var(--bg); color: var(--ink); font: 1.125rem/1.55 ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
+main { max-width: 36rem; padding: 2rem 1.5rem; text-align: center; }
+.name { margin: 0 0 1rem; font-weight: 700; font-size: 1.25rem; }
+.bird { display: block; width: min(100%, 27rem); height: auto; margin: 0 auto 1.5rem; }
+h1 { margin: 0 0 1rem; font-size: clamp(2.25rem, 8vw, 3.25rem); line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
 p { margin: 0 0 1rem; text-wrap: balance; }
 .status { color: var(--soft); font-size: 1rem; }
+.line { fill: none; stroke: var(--ink); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.thin { stroke-width: 6; }
+.paper { fill: var(--bg); }
+.solid { fill: var(--ink); }
+.shine { fill: var(--bg); }
+@media (prefers-reduced-motion: no-preference) {
+  .jaw { animation: chat 1.6s ease-in-out infinite; }
+  .bars line { transform-box: fill-box; transform-origin: center; animation: bar .8s ease-in-out infinite alternate; }
+  .bars line:nth-child(2n) { animation-delay: -.35s; }
+  .bars line:nth-child(3n) { animation-delay: -.6s; }
+  .eyes { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
+  .hear path { animation: hear 1.8s infinite; }
+  .hear path:nth-child(2) { animation-delay: -.3s; }
+  .hear path:nth-child(1) { animation-delay: -.6s; }
+}
+@keyframes chat { 0%, 30%, 60%, 100% { transform: none; } 15%, 45%, 80% { transform: translateY(-14px); } }
+@keyframes bar { from { transform: scaleY(.45); } to { transform: scaleY(1); } }
+@keyframes blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
+@keyframes hear { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 </style>
 </head>
 <body>
 <main>
-<h1>banter</h1>
-<p>Talk with voice models that listen while they speak, on your own Mac.</p>
-<p class="status">In development. Not released yet.</p>
+<p class="name">banter</p>
+<svg class="bird" viewBox="0 0 520 430" role="img" aria-label="A round parrot in headphones, talking and listening at the same time">
+  <!-- tail, behind the perch -->
+  <path class="line paper" d="M232 340 L226 398 C226 414 250 414 252 400 C256 418 280 416 280 400 L288 340"/>
+  <path class="line thin" d="M253 362 L252 398"/>
+  <!-- crest -->
+  <path class="line paper" d="M246 78 C218 68 208 44 216 26 C234 28 246 40 250 54 C250 34 262 16 280 12 C290 30 286 46 278 56 C290 46 306 46 316 52 C312 68 298 78 280 80 Z"/>
+  <!-- body -->
+  <path class="line paper" d="M176 346 C158 306 156 262 170 226 C160 136 200 84 262 84 C324 84 364 136 354 226 C368 262 366 306 348 346 Z"/>
+  <!-- headphones -->
+  <path class="line" d="M160 178 C162 34 362 34 364 178"/>
+  <rect class="line paper" x="142" y="170" width="32" height="62" rx="15"/>
+  <rect class="line paper" x="350" y="170" width="32" height="62" rx="15"/>
+  <!-- face -->
+  <g class="eyes"><circle class="solid" cx="212" cy="184" r="13"/><circle class="solid" cx="312" cy="184" r="13"/><circle class="shine" cx="216" cy="179" r="4"/><circle class="shine" cx="316" cy="179" r="4"/></g>
+  <g class="jaw"><path class="line solid" d="M240 214 C236 270 288 270 284 214 Z"/><path class="shine" d="M251 254 C253 243 271 243 273 254 C267 260 257 260 251 254 Z"/></g>
+  <path class="line paper" d="M262 230 C242 221 230 208 231 193 C233 173 291 173 293 193 C294 208 282 221 262 230 Z"/>
+  <circle class="solid" cx="253" cy="193" r="3.5"/><circle class="solid" cx="271" cy="193" r="3.5"/>
+  <!-- wings -->
+  <path class="line paper" d="M168 258 C148 282 150 316 168 334 C186 326 198 300 194 272"/>
+  <path class="line paper" d="M354 254 C376 254 398 240 412 218 C422 230 420 244 412 252 C424 256 424 270 412 276 C418 286 408 296 396 294 C382 306 362 304 346 292"/>
+  <!-- belly -->
+  <path class="line thin" d="M230 290 q8 9 16 0 M278 290 q8 9 16 0 M254 308 q8 9 16 0"/>
+  <!-- perch and feet -->
+  <path class="line" d="M60 348 H464"/>
+  <path class="line paper" d="M212 358 v-14 a8 8 0 0 1 16 0 v14 a8 8 0 0 1 -16 0 M228 358 v-14 a8 8 0 0 1 16 0 v14 a8 8 0 0 1 -16 0 M280 358 v-14 a8 8 0 0 1 16 0 v14 a8 8 0 0 1 -16 0 M296 358 v-14 a8 8 0 0 1 16 0 v14 a8 8 0 0 1 -16 0"/>
+  <!-- talking -->
+  <path class="line paper" d="M34 62 H118 a20 20 0 0 1 20 20 V112 a20 20 0 0 1 -20 20 H116 L128 156 L92 132 H34 a20 20 0 0 1 -20 -20 V82 a20 20 0 0 1 20 -20 Z"/>
+  <g class="bars line thin"><line x1="42" y1="90" x2="42" y2="104"/><line x1="59" y1="82" x2="59" y2="112"/><line x1="76" y1="88" x2="76" y2="106"/><line x1="93" y1="80" x2="93" y2="114"/><line x1="110" y1="90" x2="110" y2="104"/></g>
+  <!-- listening -->
+  <g class="hear line"><path d="M402 176 C410 166 410 152 404 142"/><path d="M424 186 C440 166 440 144 428 126"/><path d="M448 196 C470 168 470 134 452 110"/></g>
+</svg>
+<h1>The future talks back.</h1>
+<p>Banter is voice AI that listens <em>while</em> it talks, right on your Mac. No cloud. No “over and out.” Just one very chatty bird.</p>
+<p class="status">Still in the egg. Hatching soon.</p>
 </main>
 </body>
 </html>
