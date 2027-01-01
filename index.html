@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>banter: talk anywhere you want</title>
-<meta name="description" content="Interact with open full-duplex voice models right from your Mac. In development.">
+<meta name="description" content="Interact with open full-duplex voice models right from your Mac. Install with Homebrew or uv.">
 <link rel="canonical" href="https://banter.thalamuslabs.ai/">
 <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.ico?v=3" sizes="32x32">
@@ -13,13 +13,18 @@
 <style>
 @font-face { font-family: Nunito; src: url("fonts/nunito.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
 :root { color-scheme: light; --bg: #fff; --ink: #000; --soft: #5c5c5c; }
-body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; background: var(--bg); color: var(--ink); font: 1.125rem/1.55 Nunito, ui-rounded, system-ui, sans-serif; }
+body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; background: var(--bg); color: var(--ink); font: 1.125rem/1.55 Nunito, ui-rounded, system-ui, sans-serif; }
 main { max-width: 42rem; padding: 2rem 1.5rem; text-align: center; }
 .name { margin: 0 0 1rem; font-weight: 800; font-size: 1.375rem; }
 .bird { display: block; width: min(100%, 27rem); height: auto; margin: 0 auto 1.5rem; }
 h1 { margin: 0 0 1rem; font-weight: 800; font-size: clamp(2.25rem, 8vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
 p { margin: 0 0 1rem; font-size: 1.25rem; text-wrap: balance; }
 .status { color: var(--soft); font-size: 1rem; }
+.status a { color: var(--ink); }
+.install { margin: 1.75rem 0 1.25rem; }
+.install p { margin: 0 0 .5rem; color: var(--soft); font-size: 1rem; }
+.install code { display: inline-block; box-sizing: border-box; max-width: 100%; overflow-x: auto; margin-bottom: 1rem; padding: .7rem 1.1rem; border: 3px solid var(--ink); border-radius: 1rem; font: 1rem/1.4 ui-monospace, Menlo, monospace; white-space: nowrap; user-select: all; -webkit-user-select: all; }
+@media (max-width: 30rem) { .install code { padding: .7rem .5rem; font-size: .75rem; } }
 .line { fill: none; stroke: var(--ink); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
 .thin { stroke-width: 7; }
 .paper { fill: var(--bg); }
@@ -64,7 +69,13 @@ p { margin: 0 0 1rem; font-size: 1.25rem; text-wrap: balance; }
 </svg>
 <h1>Talk anywhere you want!</h1>
 <p>Interact with open full-duplex voice models right from your Mac. This parrot never stops chatting!</p>
-<p class="status">Still in the egg. Hatching soon.</p>
+<div class="install">
+<p>Install with Homebrew</p>
+<code>brew install thalamuslabs-ai/tap/banter</code>
+<p>or with uv</p>
+<code>uv tool install banter-voice</code>
+</div>
+<p class="status">Freshly hatched: an early test version, for Macs with Apple Silicon and macOS 14 or later. <a href="https://docs.banter.thalamuslabs.ai/quickstart">Get started</a></p>
 </main>
 </body>
 </html>
